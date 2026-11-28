@@ -1,0 +1,191 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f4f7;
+    color: #1f2933;
+}
+
+header {
+    background-color: #2f3e75;
+    color: #ffffff;
+    text-align: center;
+    padding: 18px 0;
+}
+
+header h1 {
+    margin: 0;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.panel {
+    background-color: #ffffff;
+    border: 1px solid #d5d9e0;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+}
+
+.panel h2 {
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #2f3e75;
+    font-size: 1.3rem;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+}
+
+.controls label {
+    font-weight: bold;
+}
+
+.controls select {
+    margin-left: 4px;
+    padding: 4px;
+    font-size: 0.95rem;
+}
+
+#reset-button {
+    padding: 5px 14px;
+    background-color: #2f3e75;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#reset-button:disabled {
+    background-color: #9aa3b8;
+    cursor: not-allowed;
+}
+
+.error-message {
+    color: #c62828;
+    font-weight: bold;
+    margin: 10px 0 0;
+}
+
+.warning-message {
+    color: #9a6700;
+    margin: 6px 0 0;
+}
+
+.error-message:empty,
+.warning-message:empty,
+.result-count:empty,
+.empty-message:empty {
+    display: none;
+}
+
+.result-count {
+    margin: 12px 0 0;
+    color: #52606d;
+}
+
+.content {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.list-section {
+    flex: 1;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.course-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.course-list li {
+    background-color: #ffffff;
+    border: 1px solid #d5d9e0;
+    border-left: 5px solid #2f3e75;
+    border-radius: 4px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.course-list li:hover,
+.course-list li:focus {
+    background-color: #e8ecf7;
+    outline: none;
+}
+
+.course-list li.selected {
+    background-color: #d6def5;
+    border-left-color: #f0a202;
+}
+
+.course-code {
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.course-title {
+    color: #52606d;
+}
+
+.empty-message {
+    background-color: #ffffff;
+    border: 1px dashed #9aa3b8;
+    border-radius: 4px;
+    padding: 16px;
+    text-align: center;
+    color: #52606d;
+}
+
+.details-panel {
+    flex: 1;
+    position: sticky;
+    top: 20px;
+    background-color: #fafbfc;
+    border: 1px solid #d5d9e0;
+    border-radius: 8px;
+    padding: 20px;
+    min-height: 300px;
+}
+
+.details-panel h3 {
+    margin-top: 0;
+    color: #2f3e75;
+}
+
+.details-panel p {
+    margin: 0 0 12px;
+}
+
+.placeholder {
+    color: #7b8794;
+    font-style: italic;
+}
+
+@media (max-width: 800px) {
+    .content {
+        flex-direction: column;
+    }
+
+    .list-section,
+    .details-panel {
+        width: 100%;
+        position: static;
+        max-height: none;
+    }
+}

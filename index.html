@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Course Explorer</h1>
+    </header>
+
+    <main>
+        <section id="load-section" class="panel">
+            <h2>Load Courses (JSON)</h2>
+            <input type="file" id="file-input" accept=".json,application/json">
+            <p id="error-message" class="error-message" role="alert"></p>
+            <p id="warning-message" class="warning-message"></p>
+        </section>
+
+        <section id="controls-section" class="panel">
+            <h2>Sort and Filter</h2>
+            <div class="controls">
+                <label for="department-filter">Department:
+                    <select id="department-filter" data-field="department" disabled>
+                        <option value="all">All</option>
+                    </select>
+                </label>
+                <label for="level-filter">Level:
+                    <select id="level-filter" data-field="level" disabled>
+                        <option value="all">All</option>
+                    </select>
+                </label>
+                <label for="credits-filter">Credits:
+                    <select id="credits-filter" data-field="credits" disabled>
+                        <option value="all">All</option>
+                    </select>
+                </label>
+                <label for="instructor-filter">Instructor:
+                    <select id="instructor-filter" data-field="instructor" disabled>
+                        <option value="all">All</option>
+                    </select>
+                </label>
+                <label for="sort-select">Sort By:
+                    <select id="sort-select" disabled>
+                        <option value="none">None</option>
+                        <option value="id-asc">ID (A–Z)</option>
+                        <option value="id-desc">ID (Z–A)</option>
+                        <option value="title-asc">Title (A–Z)</option>
+                        <option value="title-desc">Title (Z–A)</option>
+                        <option value="semester-asc">Semester (Earliest first)</option>
+                        <option value="semester-desc">Semester (Latest first)</option>
+                    </select>
+                </label>
+                <button type="button" id="reset-button" disabled>Reset</button>
+            </div>
+            <p id="result-count" class="result-count"></p>
+        </section>
+
+        <div class="content">
+            <section id="list-section" class="list-section">
+                <ul id="course-list" class="course-list"></ul>
+                <p id="empty-message" class="empty-message">Upload a JSON file to see courses.</p>
+            </section>
+
+            <section id="details-section" class="details-panel">
+                <p class="placeholder">Click a course to see its details.</p>
+            </section>
+        </div>
+    </main>
+
+    <script src="course.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
